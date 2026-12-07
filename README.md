@@ -1,7 +1,7 @@
 <a href="https://mxcht.xyz">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-    <img src="assets/hero-light.svg" width="100%" alt="Soufiane — Data Analyst & BI Developer. Turns operational data into trusted decisions.">
+    <img src="assets/hero-light.svg" width="100%" alt="Macht — Data Analyst & BI Developer. Turns operational data into trusted decisions.">
   </picture>
 </a>
 

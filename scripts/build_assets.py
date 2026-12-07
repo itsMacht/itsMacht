@@ -88,11 +88,11 @@ def jpeg_b64(path, ratio, width, anchor="top"):
     buf = io.BytesIO(); im.save(buf, "JPEG", quality=82, optimize=True, progressive=True)
     return base64.b64encode(buf.getvalue()).decode()
 
-REDUCED = "@media (prefers-reduced-motion: reduce){*{animation:none!important}}"
+REDUCED = "@media (prefers-reduced-motion: reduce){*{animation:none!important}.lt,.fu,.dt,.cy.c0{opacity:1!important;transform:none!important}}"
 
 # ---------------------------------------------------------------- hero
 def hero(T, mode):
-    s = SVG(900, 440, "Soufiane — Data Analyst & BI Developer",
+    s = SVG(900, 440, "Macht — Data Analyst & BI Developer",
             "Turns operational data into trusted decisions. A chart draws itself from week 1 to week 12 while a ticker lists the toolkit.")
     card_bg(s, T, 16)
     s.add(f'<clipPath id="cc"><rect x="1" y="1" width="898" height="438" rx="15"/></clipPath>')
@@ -102,17 +102,40 @@ def hero(T, mode):
     s.text(852, 56, "DATA · BI · PRODUCT", "mono", 11, T["muted"], "end", ls=2)
     s.add(f'<path d="M48 74H852" stroke="{T["line"]}"/>')
     # name + statement
-    s.text(42, 172, "Soufiane", "disp", 92, T["ink"], ls=-4.5)
-    s.text(48, 226, "turns operational data", "lead", 32, T["body"], ls=-.8)
-    s.text(48, 266, "into ", "lead", 32, T["body"], ls=-.8)
-    s.text(48 + measure("into ", "lead", 32) - 4, 266, "trusted decisions.", "disp", 32, T["accent"], ls=-.8)
-    s.text(48, 318, "Data Analyst & BI Developer", "sans-m", 15, T["ink"])
+    # name: letters rise in one by one through a mask, a period pops, then an accent sweep repeats
+    NAME, NS, NLS, NY = "Macht", 132, -6, 186
+    s.add(f'<clipPath id="nm"><rect x="0" y="80" width="560" height="{NY-80+30}"/></clipPath>')
+    s.add(f'<linearGradient id="sw" gradientUnits="userSpaceOnUse" x1="-260" y1="0" x2="-20" y2="0">'
+          f'<stop offset="0" stop-color="{T["accent"]}" stop-opacity="0"/><stop offset=".5" stop-color="{T["accent"]}" stop-opacity=".9"/>'
+          f'<stop offset="1" stop-color="{T["accent"]}" stop-opacity="0"/>'
+          f'<animateTransform attributeName="gradientTransform" type="translate" values="0 0;820 0;820 0" keyTimes="0;.3;1" dur="7s" begin="1.8s" repeatCount="indefinite"/></linearGradient>')
+    xs, x = [], 40
+    for ch in NAME:
+        xs.append(x); x += measure(ch, "disp", NS) + NLS
+    s.add('<g clip-path="url(#nm)">')
+    for i, (ch, lx) in enumerate(zip(NAME, xs)):
+        s.text(lx, NY, ch, "disp", NS, T["ink"], extra=f'class="lt" style="animation-delay:{.15 + i * .08:.2f}s"')
+    s.add("</g>")
+    for ch, lx in zip(NAME, xs):
+        s.text(lx, NY, ch, "disp", NS, "url(#sw)")
+    s.add(f'<circle class="dt" cx="{x + 14:.1f}" cy="{NY - 11}" r="11" fill="{T["accent"]}"/>')
+    s.text(48, 238, "turns operational data", "lead", 32, T["body"], ls=-.8, extra='class="fu" style="animation-delay:.7s"')
+    s.add('<g class="fu" style="animation-delay:.85s">')
+    s.text(48, 278, "into ", "lead", 32, T["body"], ls=-.8)
+    s.text(48 + measure("into ", "lead", 32) - 4, 278, "trusted decisions.", "disp", 32, T["accent"], ls=-.8)
+    s.add("</g>")
+    s.text(48, 326, "Data Analyst & BI Developer", "sans-m", 15, T["ink"], extra='class="fu" style="animation-delay:1.05s"')
+    s.css += (".lt{opacity:0;transform:translateY(70px);animation:rise 1s cubic-bezier(.2,.9,.2,1) forwards}"
+              "@keyframes rise{to{opacity:1;transform:none}}"
+              f".dt{{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .5s .75s cubic-bezier(.3,1.6,.5,1) forwards,blink 2.4s 2s ease-in-out infinite}}"
+              "@keyframes pop{to{transform:scale(1)}}@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}"
+              ".fu{opacity:0;animation:fu .8s ease forwards}@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}")
     # cycling "now building"
-    s.text(48, 344, "NOW BUILDING", "mono", 11, T["muted"], ls=1.5)
+    s.text(48, 352, "NOW BUILDING", "mono", 11, T["muted"], ls=1.5)
     names = ["Markvue — retail intelligence", "Score212 — live scores", "ReelNav — video controls"]
     x0 = 48 + measure("NOW BUILDING", "mono", 11) + 1.5 * 12 + 14
     for i, n in enumerate(names):
-        s.text(x0, 344, "→ " + n, "mono", 11, T["ink"], extra=f'class="cy c{i}" opacity="0"', ls=.5)
+        s.text(x0, 352, "→ " + n, "mono", 11, T["ink"], extra=f'class="cy c{i}" opacity="0"', ls=.5)
     s.css += (".cy{animation:cy 9s infinite}.c1{animation-delay:3s}.c2{animation-delay:6s}"
               "@keyframes cy{0%{opacity:0}4%{opacity:1}30%{opacity:1}34%{opacity:0}100%{opacity:0}}")
     # chart
@@ -280,7 +303,7 @@ def toolkit(T):
 
 # ---------------------------------------------------------------- footer
 def footer(T):
-    s = SVG(900, 220, "Let's talk", "Reach Soufiane at mxcht.xyz or @itsMacht on X.")
+    s = SVG(900, 220, "Let's talk", "Reach Macht at mxcht.xyz or @itsMacht on X.")
     card_bg(s, T, 16)
     s.text(44, 104, "Have messy data?", "disp", 48, T["ink"], ls=-2.2)
     s.text(46, 150, "Let's make it trustworthy.", "disp", 28, T["accent"], ls=-1)
