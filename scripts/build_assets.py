@@ -3,7 +3,7 @@
 Fonts are subset per SVG and embedded as base64 WOFF2, so the cards render with
 real typography inside GitHub's <img> sandbox.
 
-Setup (once):  npm i @fontsource/instrument-serif @fontsource/jetbrains-mono @fontsource/inter
+Setup (once):  npm i @fontsource/geist-sans @fontsource/geist-mono
                pip install pillow fonttools brotli
 Run:           FONTS=path/to/node_modules/@fontsource python3 scripts/build_assets.py
 """
@@ -17,17 +17,17 @@ A = os.path.join(ROOT, "assets")
 FS = os.environ.get("FONTS", "node_modules/@fontsource")
 
 FONTS = {
-    "serif": f"{FS}/instrument-serif/files/instrument-serif-latin-400-normal.woff2",
-    "serif-i": f"{FS}/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
-    "sans": f"{FS}/inter/files/inter-latin-400-normal.woff2",
-    "sans-m": f"{FS}/inter/files/inter-latin-500-normal.woff2",
-    "mono": f"{FS}/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2",
-    "mono-m": f"{FS}/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2",
+    "disp": f"{FS}/geist-sans/files/geist-sans-latin-600-normal.woff2",
+    "lead": f"{FS}/geist-sans/files/geist-sans-latin-400-normal.woff2",
+    "sans": f"{FS}/geist-sans/files/geist-sans-latin-400-normal.woff2",
+    "sans-m": f"{FS}/geist-sans/files/geist-sans-latin-500-normal.woff2",
+    "mono": f"{FS}/geist-mono/files/geist-mono-latin-400-normal.woff2",
+    "mono-m": f"{FS}/geist-mono/files/geist-mono-latin-500-normal.woff2",
 }
 FAMILY = {  # css family, weight, style
-    "serif": ("IS", 400, "normal"), "serif-i": ("IS", 400, "italic"),
-    "sans": ("IN", 400, "normal"), "sans-m": ("IN", 500, "normal"),
-    "mono": ("JB", 400, "normal"), "mono-m": ("JB", 500, "normal"),
+    "disp": ("GS", 600, "normal"), "lead": ("GS", 400, "normal"),
+    "sans": ("GS", 400, "normal"), "sans-m": ("GS", 500, "normal"),
+    "mono": ("GM", 400, "normal"), "mono-m": ("GM", 500, "normal"),
 }
 _tt = {}
 def tt(k):
@@ -102,10 +102,10 @@ def hero(T, mode):
     s.text(852, 56, "DATA · BI · PRODUCT", "mono", 11, T["muted"], "end", ls=2)
     s.add(f'<path d="M48 74H852" stroke="{T["line"]}"/>')
     # name + statement
-    s.text(44, 176, "Soufiane", "serif", 104, T["ink"], ls=-2)
-    s.text(48, 228, "turns operational data", "serif-i", 38, T["body"])
-    s.text(48, 270, "into ", "serif-i", 38, T["body"])
-    s.text(48 + measure("into ", "serif-i", 38), 270, "trusted decisions.", "serif-i", 38, T["accent"])
+    s.text(42, 172, "Soufiane", "disp", 92, T["ink"], ls=-4.5)
+    s.text(48, 226, "turns operational data", "lead", 32, T["body"], ls=-.8)
+    s.text(48, 266, "into ", "lead", 32, T["body"], ls=-.8)
+    s.text(48 + measure("into ", "lead", 32) - 4, 266, "trusted decisions.", "disp", 32, T["accent"], ls=-.8)
     s.text(48, 318, "Data Analyst & BI Developer", "sans-m", 15, T["ink"])
     # cycling "now building"
     s.text(48, 344, "NOW BUILDING", "mono", 11, T["muted"], ls=1.5)
@@ -161,7 +161,7 @@ def hero(T, mode):
 def heading(T, num, title, caption):
     s = SVG(900, 84, f"{num} {title}", caption)
     s.text(0, 50, num, "mono-m", 12, T["accent"], ls=1.5)
-    s.text(40, 54, title, "serif", 40, T["ink"], ls=-.5)
+    s.text(40, 53, title, "disp", 30, T["ink"], ls=-1)
     s.text(900, 50, caption.upper(), "mono", 11, T["muted"], "end", ls=1.5)
     s.add(f'<path d="M0 76H900" stroke="{T["line"]}"/>')
     return s
@@ -184,8 +184,8 @@ def feature(T, img, kicker, title, sub, desc, tg, label):
     s.add(f'<rect x="16.5" y="16.5" width="519" height="347" rx="8.5" fill="none" stroke="{T["line"]}"/>')
     x = 572
     s.text(x, 60, kicker, "mono-m", 11, T["accent"], ls=1.5)
-    s.text(x - 2, 118, title, "serif", 56, T["ink"], ls=-1)
-    s.text(x, 146, sub, "serif-i", 20, T["body"])
+    s.text(x - 2, 114, title, "disp", 44, T["ink"], ls=-2)
+    s.text(x, 144, sub, "lead", 17, T["muted"])
     y = 186
     for ln in wrap(desc, "sans", 14, 296):
         s.text(x, y, ln, "sans", 14, T["body"]); y += 22
@@ -202,8 +202,8 @@ def half(T, img, kicker, title, sub, desc, tg, label, anchor="top"):
     s.add(f'<rect x="16.5" y="16.5" width="413" height="258" rx="8.5" fill="none" stroke="{T["line"]}"/>')
     x = 32
     s.text(x, 314, kicker, "mono-m", 11, T["accent"], ls=1.5)
-    s.text(x - 2, 362, title, "serif", 44, T["ink"], ls=-.5)
-    s.text(x + measure(title, "serif", 44) + 10, 362, sub, "serif-i", 18, T["muted"])
+    s.text(x - 1, 358, title, "disp", 32, T["ink"], ls=-1.2)
+    s.text(x + measure(title, "disp", 32) - 1.2 * len(title) + 12, 358, sub, "lead", 15, T["muted"])
     y = 396
     for ln in wrap(desc, "sans", 14, 382)[:3]:
         s.text(x, y, ln, "sans", 14, T["body"]); y += 22
@@ -211,26 +211,21 @@ def half(T, img, kicker, title, sub, desc, tg, label, anchor="top"):
     cta(s, T, x, 500, label)
     return s
 
-def mark_score(s, T, x, y):
-    s.add(f'<rect x="{x}" y="{y}" width="64" height="64" rx="14" fill="{T["ink"]}"/>')
-    s.add(f'<path d="M{x+32} {y+14}V{y+50}" stroke="{T["card"]}" stroke-opacity=".25"/>')
-    s.text(x + 19, y + 42, "2", "mono-m", 24, T["card"], "middle")
-    s.text(x + 45, y + 42, "1", "mono-m", 24, T["accent"], "middle")
-    s.add(f'<circle cx="{x+54}" cy="{y+12}" r="3.5" fill="{T["accent"]}"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>')
-
-def mark_reel(s, T, x, y):
-    s.add(f'<rect x="{x}" y="{y}" width="64" height="64" rx="14" fill="{T["ink"]}"/>')
-    s.add(f'<path d="M{x+25} {y+17}L{x+43} {y+29}L{x+25} {y+41}Z" fill="{T["card"]}"/>')
-    s.add(f'<rect x="{x+13}" y="{y+49}" width="38" height="3" rx="1.5" fill="{T["card"]}" fill-opacity=".25"/>')
-    s.add(f'<rect x="{x+13}" y="{y+49}" width="22" height="3" rx="1.5" fill="{T["accent"]}"><animate attributeName="width" values="4;38;4" dur="6s" repeatCount="indefinite"/></rect>')
+def icon(path):
+    def draw(s, T, x, y):
+        b = base64.b64encode(open(path, "rb").read()).decode()
+        s.add(f'<clipPath id="ik"><rect x="{x}" y="{y}" width="64" height="64" rx="15"/></clipPath>')
+        s.add(f'<image clip-path="url(#ik)" x="{x}" y="{y}" width="64" height="64" href="data:image/png;base64,{b}"/>')
+        s.add(f'<rect x="{x+.5}" y="{y+.5}" width="63" height="63" rx="14.5" fill="none" stroke="{T["line"]}"/>')
+    return draw
 
 def ext(T, mark, title, sub, desc, stats, label):
     s = SVG(446, 330, f"{title} — {sub}", desc)
     card_bg(s, T)
     mark(s, T, 32, 32)
     s.text(112, 60, "CHROME EXTENSION", "mono-m", 11, T["accent"], ls=1.5)
-    s.text(110, 94, title, "serif", 40, T["ink"], ls=-.5)
-    s.text(32, 140, sub, "serif-i", 21, T["body"])
+    s.text(111, 92, title, "disp", 30, T["ink"], ls=-1)
+    s.text(32, 140, sub, "sans-m", 17, T["ink"], ls=-.3)
     y = 176
     for ln in wrap(desc, "sans", 14, 382)[:4]:
         s.text(32, y, ln, "sans", 14, T["body"]); y += 22
@@ -259,7 +254,7 @@ def method(T):
               f'<animate attributeName="stroke" values="{T["line"]};{T["accent"]};{T["line"]}" keyTimes="0;.05;.35" dur="{D}s" begin="{b:.2f}s" repeatCount="indefinite"/></circle>')
         s.add(f'<circle cx="{x:.1f}" cy="{cy}" r="4" fill="{T["faint"]}">'
               f'<animate attributeName="fill" values="{T["faint"]};{T["accent"]};{T["faint"]}" keyTimes="0;.05;.35" dur="{D}s" begin="{b:.2f}s" repeatCount="indefinite"/></circle>')
-        s.text(x, cy + 50, lab, "serif", 24, T["ink"], "middle")
+        s.text(x, cy + 48, lab, "sans-m", 16, T["ink"], "middle", ls=-.2)
         s.text(x, cy + 72, tool, "mono", 10, T["muted"], "middle", ls=.5)
         s.text(x, cy - 32, f"{i+1:02d}", "mono", 10, T["faint"], "middle")
     s.add(f'<circle r="5" fill="{T["accent"]}"><animateMotion dur="{D}s" repeatCount="indefinite" path="M{x0} {cy}H{900-x0}" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"/></circle>')
@@ -278,7 +273,7 @@ def toolkit(T):
         x = 32 + i * w
         if i: s.add(f'<path d="M{x-16:.1f} 32V218" stroke="{T["line"]}"/>')
         s.text(x, 52, f"{i+1:02d}", "mono-m", 11, T["accent"], ls=1.5)
-        s.text(x + 30, 54, h, "serif-i", 24, T["ink"])
+        s.text(x + 30, 53, h, "disp", 18, T["ink"], ls=-.4)
         for j, it in enumerate(items):
             s.text(x, 98 + j * 28, it, "sans", 15, T["body"])
     return s
@@ -287,8 +282,8 @@ def toolkit(T):
 def footer(T):
     s = SVG(900, 220, "Let's talk", "Reach Soufiane at mxcht.xyz or @itsMacht on X.")
     card_bg(s, T, 16)
-    s.text(44, 108, "Have messy data?", "serif", 60, T["ink"], ls=-1)
-    s.text(46, 156, "Let's make it trustworthy.", "serif-i", 34, T["accent"])
+    s.text(44, 104, "Have messy data?", "disp", 48, T["ink"], ls=-2.2)
+    s.text(46, 150, "Let's make it trustworthy.", "disp", 28, T["accent"], ls=-1)
     s.text(856, 84, "MXCHT.XYZ", "mono-m", 12, T["ink"], "end", ls=2)
     s.text(856, 110, "X / @ITSMACHT", "mono-m", 12, T["ink"], "end", ls=2)
     s.text(856, 136, "GITHUB / ITSMACHT", "mono-m", 12, T["ink"], "end", ls=2)
@@ -312,10 +307,10 @@ def main():
             "card-pocketpc": half(T, f"{ROOT}/assets/pocket-pc-preview.png", "03 — PRODUCT", "Pocket PC", "desktop, in reach",
                 "A private-beta Windows + Android remote: live H.264 desktop streaming, touchpad and keyboard control, and one-tap shortcuts to PC apps.",
                 ["Python", "Java", "Streaming"], "View case study", anchor="center"),
-            "card-score212": ext(T, mark_score, "Score212", "Live football, pinned to every tab.",
+            "card-score212": ext(T, icon(f"{A}/icon-score212.png"), "Score212", "Live football, pinned to every tab.",
                 "Live scores, fixtures, standings and news in a popup. Pin matches as floating panels across tabs and get alerts for goals, kickoffs, red cards and lineups. Basketball, tennis and UFC too.",
                 "150+ USERS  ·  ★ 5.0", "Add to Chrome"),
-            "card-reelnav": ext(T, mark_reel, "ReelNav", "The video controls Instagram forgot.",
+            "card-reelnav": ext(T, icon(f"{A}/icon-reelnav.png"), "ReelNav", "The video controls Instagram forgot.",
                 "A compact overlay for Instagram on desktop: seekable timeline, jump to an exact time, 10-second skips, 0.5×–2× speed, volume and keyboard shortcuts. Out of the way when you scroll.",
                 "200+ USERS  ·  ★ 5.0", "Add to Chrome"),
             "method": method(T),

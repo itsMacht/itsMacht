@@ -46,7 +46,7 @@
   <a href="https://chromewebstore.google.com/detail/reelnav-controls-download/gbnhkbfiiojpplbfflaocbfhcmicnicb"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-reelnav-dark.svg"><img src="assets/card-reelnav-light.svg" width="49.2%" alt="ReelNav — the video controls Instagram forgot. Add to Chrome."></picture></a>
 </p>
 
-<p align="center"><sub><a href="https://score212.pages.dev">score212.pages.dev</a></sub></p>
+<p align="center"><sub><a href="https://score212.online">score212.online</a></sub></p>
 
 <br>
 
