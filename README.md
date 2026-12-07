@@ -4,6 +4,7 @@
   <a href="https://mxcht.xyz"><img src="https://img.shields.io/badge/mxcht.xyz-0a0a0f?style=for-the-badge&logo=googlechrome&logoColor=7ee0a1" alt="Website"></a>
   <a href="https://x.com/itsMacht"><img src="https://img.shields.io/badge/@itsMacht-0a0a0f?style=for-the-badge&logo=x&logoColor=white" alt="X"></a>
   <a href="#-featured-case-studies"><img src="https://img.shields.io/badge/case_studies-3-5b7fff?style=for-the-badge&labelColor=0a0a0f" alt="Case studies"></a>
+  <a href="#-shipped-chrome-extensions"><img src="https://img.shields.io/badge/chrome_extensions-2-7ee0a1?style=for-the-badge&labelColor=0a0a0f&logo=googlechrome&logoColor=7ee0a1" alt="Chrome extensions"></a>
 </p>
 
 ## 👋 About me
@@ -45,6 +46,36 @@ I'm a **Data Analyst and BI Developer** who turns recurring operational data int
       <sub><b>Your desktop, within reach</b></sub>
       <p>Private-beta Windows + Android remote control: live H.264 desktop streaming, touchpad and keyboard, and shortcuts to PC apps.</p>
       <sub><code>Python</code> <code>Java</code> <code>Streaming</code></sub>
+    </td>
+  </tr>
+</table>
+
+## 🧩 Shipped: Chrome extensions
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="https://lh3.googleusercontent.com/1TLbrEeFeEEjIg9Hs4OxsiKQrBKZJIs-4APqdIQ5Je6JfWU7sB8rnKuF54Rm668iJtgOMhisu7mQrw_G54ln2IQrzSA=s128" width="56" align="left" alt="Score212 icon">
+      <h3><a href="https://chromewebstore.google.com/detail/score212/hinkganibjcaignolkeeaieidflaakdd">Score212</a></h3>
+      <sub><b>Live football scores, right in your browser</b></sub>
+      <p>Live scores, today's fixtures, standings and news in a popup. Pin matches as floating score panels that follow you across tabs, and get alerts for goals, kickoffs, red cards and lineups. Also covers basketball, tennis and UFC.</p>
+      <a href="https://chromewebstore.google.com/detail/score212/hinkganibjcaignolkeeaieidflaakdd"><img src="https://img.shields.io/chrome-web-store/users/hinkganibjcaignolkeeaieidflaakdd?style=flat-square&label=users&color=5b7fff&labelColor=0a0a0f" alt="Users"></a>
+      <a href="https://chromewebstore.google.com/detail/score212/hinkganibjcaignolkeeaieidflaakdd"><img src="https://img.shields.io/chrome-web-store/stars/hinkganibjcaignolkeeaieidflaakdd?style=flat-square&label=rating&color=ffbd2e&labelColor=0a0a0f" alt="Rating"></a>
+      <a href="https://chromewebstore.google.com/detail/score212/hinkganibjcaignolkeeaieidflaakdd"><img src="https://img.shields.io/chrome-web-store/v/hinkganibjcaignolkeeaieidflaakdd?style=flat-square&label=version&color=7ee0a1&labelColor=0a0a0f" alt="Version"></a>
+      <br><br>
+      <a href="https://chromewebstore.google.com/detail/score212/hinkganibjcaignolkeeaieidflaakdd"><img src="https://img.shields.io/badge/Add_to_Chrome-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Add to Chrome"></a>
+      <a href="https://score212.pages.dev"><img src="https://img.shields.io/badge/Website-0a0a0f?style=for-the-badge&logo=googlechrome&logoColor=7ee0a1" alt="Website"></a>
+    </td>
+    <td width="50%" valign="top">
+      <img src="https://lh3.googleusercontent.com/aFaO94N3dNpG0ygYNZF2wWfdq1Aeu6SyrtllGN4jjEo969J40UZVrnTeXM8PYk1zgUt3zaIOWDsDausSkDkeVgOKBg=s128" width="56" align="left" alt="ReelNav icon">
+      <h3><a href="https://chromewebstore.google.com/detail/reelnav-controls-download/gbnhkbfiiojpplbfflaocbfhcmicnicb">ReelNav</a></h3>
+      <sub><b>The video controls Instagram forgot</b></sub>
+      <p>A compact player overlay for Instagram on desktop: a seekable timeline, jump to an exact time, 10-second skips, 0.5×–2× speed, volume and keyboard shortcuts. Appears under your pointer and gets out of the way when you scroll.</p>
+      <a href="https://chromewebstore.google.com/detail/reelnav-controls-download/gbnhkbfiiojpplbfflaocbfhcmicnicb"><img src="https://img.shields.io/chrome-web-store/users/gbnhkbfiiojpplbfflaocbfhcmicnicb?style=flat-square&label=users&color=5b7fff&labelColor=0a0a0f" alt="Users"></a>
+      <a href="https://chromewebstore.google.com/detail/reelnav-controls-download/gbnhkbfiiojpplbfflaocbfhcmicnicb"><img src="https://img.shields.io/chrome-web-store/stars/gbnhkbfiiojpplbfflaocbfhcmicnicb?style=flat-square&label=rating&color=ffbd2e&labelColor=0a0a0f" alt="Rating"></a>
+      <a href="https://chromewebstore.google.com/detail/reelnav-controls-download/gbnhkbfiiojpplbfflaocbfhcmicnicb"><img src="https://img.shields.io/chrome-web-store/v/gbnhkbfiiojpplbfflaocbfhcmicnicb?style=flat-square&label=version&color=7ee0a1&labelColor=0a0a0f" alt="Version"></a>
+      <br><br>
+      <a href="https://chromewebstore.google.com/detail/reelnav-controls-download/gbnhkbfiiojpplbfflaocbfhcmicnicb"><img src="https://img.shields.io/badge/Add_to_Chrome-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Add to Chrome"></a>
     </td>
   </tr>
 </table>
