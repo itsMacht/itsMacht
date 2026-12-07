@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" viewBox="0 0 900 190" role="img" aria-labelledby="ptitle pdesc">
+  <title id="ptitle">How I work: collect, clean, validate, model, analyze, visualize, refresh</title>
+  <desc id="pdesc">An animated data pipeline: a pulse of data travels through seven stages from raw files to a refreshed report.</desc>
+  <defs>
+    <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b7fff"/><stop offset="1" stop-color="#7ee0a1"/></linearGradient>
+    <radialGradient id="packet"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#7ee0a1"/><stop offset="1" stop-color="#7ee0a1" stop-opacity="0"/></radialGradient>
+    <style>
+      .mono { font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace; }
+      .dash { stroke-dasharray: 4 8; animation: flow 1s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -12; } }
+      @media (prefers-reduced-motion: reduce) { .dash { animation: none; } .packet { display: none; } }
+    </style>
+  </defs>
+  <rect x=".5" y=".5" width="899" height="189" rx="11.5" fill="#0a0a0f" stroke="#31313b"/>
+  <text class="mono" x="24" y="28" font-size="11" fill="#868692"><tspan fill="#5b7fff">$</tspan> pipeline --run <tspan fill="#5d5d69">raw_weekly_files/ → trusted_report</tspan></text>
+  <g class="mono">
+    <path d="M70 78H830" stroke="#22222c" stroke-width="4" stroke-linecap="round"/>
+    <path class="dash" d="M70 78H830" stroke="url(#flow)" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8"/>
+        <g>
+    <circle cx="70.0" cy="78" r="30" fill="#5b7fff" fill-opacity="0"><animate attributeName="fill-opacity" values="0;.22;0" keyTimes="0;.06;.3" dur="7.0s" begin="0.00s" repeatCount="indefinite"/><animate attributeName="r" values="22;32;22" keyTimes="0;.06;.3" dur="7.0s" begin="0.00s" repeatCount="indefinite"/></circle>
+    <circle cx="70.0" cy="78" r="21" fill="#101017" stroke="#2f2f3b" stroke-width="2"><animate attributeName="stroke" values="#2f2f3b;#5b7fff;#2f2f3b" keyTimes="0;.06;.3" dur="7.0s" begin="0.00s" repeatCount="indefinite"/></circle>
+    <text x="70.0" y="82.5" font-size="12.5" font-weight="700" fill="#c9c9d1" text-anchor="middle">01<animate attributeName="fill" values="#c9c9d1;#ffffff;#c9c9d1" keyTimes="0;.06;.3" dur="7.0s" begin="0.00s" repeatCount="indefinite"/></text>
+    <text x="70.0" y="128" font-size="13.5" font-weight="700" fill="#f2f2f0" text-anchor="middle">collect</text>
+    <text x="70.0" y="147" font-size="10.5" fill="#868692" text-anchor="middle">Excel · scrapers</text>
+  </g>
+    <g>
+    <circle cx="196.7" cy="78" r="30" fill="#5b7fff" fill-opacity="0"><animate attributeName="fill-opacity" values="0;.22;0" keyTimes="0;.06;.3" dur="7.0s" begin="1.00s" repeatCount="indefinite"/><animate attributeName="r" values="22;32;22" keyTimes="0;.06;.3" dur="7.0s" begin="1.00s" repeatCount="indefinite"/></circle>
+    <circle cx="196.7" cy="78" r="21" fill="#101017" stroke="#2f2f3b" stroke-width="2"><animate attributeName="stroke" values="#2f2f3b;#5b7fff;#2f2f3b" keyTimes="0;.06;.3" dur="7.0s" begin="1.00s" repeatCount="indefinite"/></circle>
+    <text x="196.7" y="82.5" font-size="12.5" font-weight="700" fill="#c9c9d1" text-anchor="middle">02<animate attributeName="fill" values="#c9c9d1;#ffffff;#c9c9d1" keyTimes="0;.06;.3" dur="7.0s" begin="1.00s" repeatCount="indefinite"/></text>
+    <text x="196.7" y="128" font-size="13.5" font-weight="700" fill="#f2f2f0" text-anchor="middle">clean</text>
+    <text x="196.7" y="147" font-size="10.5" fill="#868692" text-anchor="middle">Power Query</text>
+  </g>
+    <g>
+    <circle cx="323.3" cy="78" r="30" fill="#5b7fff" fill-opacity="0"><animate attributeName="fill-opacity" values="0;.22;0" keyTimes="0;.06;.3" dur="7.0s" begin="2.01s" repeatCount="indefinite"/><animate attributeName="r" values="22;32;22" keyTimes="0;.06;.3" dur="7.0s" begin="2.01s" repeatCount="indefinite"/></circle>
+    <circle cx="323.3" cy="78" r="21" fill="#101017" stroke="#2f2f3b" stroke-width="2"><animate attributeName="stroke" values="#2f2f3b;#5b7fff;#2f2f3b" keyTimes="0;.06;.3" dur="7.0s" begin="2.01s" repeatCount="indefinite"/></circle>
+    <text x="323.3" y="82.5" font-size="12.5" font-weight="700" fill="#c9c9d1" text-anchor="middle">03<animate attributeName="fill" values="#c9c9d1;#ffffff;#c9c9d1" keyTimes="0;.06;.3" dur="7.0s" begin="2.01s" repeatCount="indefinite"/></text>
+    <text x="323.3" y="128" font-size="13.5" font-weight="700" fill="#f2f2f0" text-anchor="middle">validate</text>
+    <text x="323.3" y="147" font-size="10.5" fill="#868692" text-anchor="middle">rules · checks</text>
+  </g>
+    <g>
+    <circle cx="450.0" cy="78" r="30" fill="#5b7fff" fill-opacity="0"><animate attributeName="fill-opacity" values="0;.22;0" keyTimes="0;.06;.3" dur="7.0s" begin="3.01s" repeatCount="indefinite"/><animate attributeName="r" values="22;32;22" keyTimes="0;.06;.3" dur="7.0s" begin="3.01s" repeatCount="indefinite"/></circle>
+    <circle cx="450.0" cy="78" r="21" fill="#101017" stroke="#2f2f3b" stroke-width="2"><animate attributeName="stroke" values="#2f2f3b;#5b7fff;#2f2f3b" keyTimes="0;.06;.3" dur="7.0s" begin="3.01s" repeatCount="indefinite"/></circle>
+    <text x="450.0" y="82.5" font-size="12.5" font-weight="700" fill="#c9c9d1" text-anchor="middle">04<animate attributeName="fill" values="#c9c9d1;#ffffff;#c9c9d1" keyTimes="0;.06;.3" dur="7.0s" begin="3.01s" repeatCount="indefinite"/></text>
+    <text x="450.0" y="128" font-size="13.5" font-weight="700" fill="#f2f2f0" text-anchor="middle">model</text>
+    <text x="450.0" y="147" font-size="10.5" fill="#868692" text-anchor="middle">star schema</text>
+  </g>
+    <g>
+    <circle cx="576.7" cy="78" r="30" fill="#5b7fff" fill-opacity="0"><animate attributeName="fill-opacity" values="0;.22;0" keyTimes="0;.06;.3" dur="7.0s" begin="4.01s" repeatCount="indefinite"/><animate attributeName="r" values="22;32;22" keyTimes="0;.06;.3" dur="7.0s" begin="4.01s" repeatCount="indefinite"/></circle>
+    <circle cx="576.7" cy="78" r="21" fill="#101017" stroke="#2f2f3b" stroke-width="2"><animate attributeName="stroke" values="#2f2f3b;#5b7fff;#2f2f3b" keyTimes="0;.06;.3" dur="7.0s" begin="4.01s" repeatCount="indefinite"/></circle>
+    <text x="576.7" y="82.5" font-size="12.5" font-weight="700" fill="#c9c9d1" text-anchor="middle">05<animate attributeName="fill" values="#c9c9d1;#ffffff;#c9c9d1" keyTimes="0;.06;.3" dur="7.0s" begin="4.01s" repeatCount="indefinite"/></text>
+    <text x="576.7" y="128" font-size="13.5" font-weight="700" fill="#f2f2f0" text-anchor="middle">analyze</text>
+    <text x="576.7" y="147" font-size="10.5" fill="#868692" text-anchor="middle">SQL · DAX</text>
+  </g>
+    <g>
+    <circle cx="703.3" cy="78" r="30" fill="#5b7fff" fill-opacity="0"><animate attributeName="fill-opacity" values="0;.22;0" keyTimes="0;.06;.3" dur="7.0s" begin="5.02s" repeatCount="indefinite"/><animate attributeName="r" values="22;32;22" keyTimes="0;.06;.3" dur="7.0s" begin="5.02s" repeatCount="indefinite"/></circle>
+    <circle cx="703.3" cy="78" r="21" fill="#101017" stroke="#2f2f3b" stroke-width="2"><animate attributeName="stroke" values="#2f2f3b;#5b7fff;#2f2f3b" keyTimes="0;.06;.3" dur="7.0s" begin="5.02s" repeatCount="indefinite"/></circle>
+    <text x="703.3" y="82.5" font-size="12.5" font-weight="700" fill="#c9c9d1" text-anchor="middle">06<animate attributeName="fill" values="#c9c9d1;#ffffff;#c9c9d1" keyTimes="0;.06;.3" dur="7.0s" begin="5.02s" repeatCount="indefinite"/></text>
+    <text x="703.3" y="128" font-size="13.5" font-weight="700" fill="#f2f2f0" text-anchor="middle">visualize</text>
+    <text x="703.3" y="147" font-size="10.5" fill="#868692" text-anchor="middle">Power BI</text>
+  </g>
+    <g>
+    <circle cx="830.0" cy="78" r="30" fill="#7ee0a1" fill-opacity="0"><animate attributeName="fill-opacity" values="0;.22;0" keyTimes="0;.06;.3" dur="7.0s" begin="6.02s" repeatCount="indefinite"/><animate attributeName="r" values="22;32;22" keyTimes="0;.06;.3" dur="7.0s" begin="6.02s" repeatCount="indefinite"/></circle>
+    <circle cx="830.0" cy="78" r="21" fill="#101017" stroke="#2f2f3b" stroke-width="2"><animate attributeName="stroke" values="#2f2f3b;#7ee0a1;#2f2f3b" keyTimes="0;.06;.3" dur="7.0s" begin="6.02s" repeatCount="indefinite"/></circle>
+    <text x="830.0" y="82.5" font-size="12.5" font-weight="700" fill="#c9c9d1" text-anchor="middle">07<animate attributeName="fill" values="#c9c9d1;#ffffff;#c9c9d1" keyTimes="0;.06;.3" dur="7.0s" begin="6.02s" repeatCount="indefinite"/></text>
+    <text x="830.0" y="128" font-size="13.5" font-weight="700" fill="#f2f2f0" text-anchor="middle">refresh</text>
+    <text x="830.0" y="147" font-size="10.5" fill="#868692" text-anchor="middle">scheduled</text>
+  </g>
+    <circle class="packet" r="9" fill="url(#packet)"><animateMotion dur="7.0s" repeatCount="indefinite" path="M70 78H830" keyPoints="0;1;1" keyTimes="0;.86;1" calcMode="linear"/></circle>
+  </g>
+</svg>
