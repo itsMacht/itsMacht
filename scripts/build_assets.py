@@ -3,7 +3,7 @@
 Fonts are subset per SVG and embedded as base64 WOFF2, so the cards render with
 real typography inside GitHub's <img> sandbox.
 
-Setup (once):  npm i @fontsource/geist-sans @fontsource/geist-mono
+Setup (once):  npm i @fontsource/geist-sans @fontsource/geist-mono @fontsource/bungee @fontsource/alfa-slab-one
                pip install pillow fonttools brotli
 Run:           FONTS=path/to/node_modules/@fontsource python3 scripts/build_assets.py
 """
@@ -17,7 +17,9 @@ A = os.path.join(ROOT, "assets")
 FS = os.environ.get("FONTS", "node_modules/@fontsource")
 
 FONTS = {
-    "disp": f"{FS}/geist-sans/files/geist-sans-latin-600-normal.woff2",
+    "disp": f"{FS}/bungee/files/bungee-latin-400-normal.woff2",
+    "trend": f"{FS}/alfa-slab-one/files/alfa-slab-one-latin-400-normal.woff2",
+    "bold": f"{FS}/geist-sans/files/geist-sans-latin-600-normal.woff2",
     "lead": f"{FS}/geist-sans/files/geist-sans-latin-400-normal.woff2",
     "sans": f"{FS}/geist-sans/files/geist-sans-latin-400-normal.woff2",
     "sans-m": f"{FS}/geist-sans/files/geist-sans-latin-500-normal.woff2",
@@ -25,7 +27,7 @@ FONTS = {
     "mono-m": f"{FS}/geist-mono/files/geist-mono-latin-500-normal.woff2",
 }
 FAMILY = {  # css family, weight, style
-    "disp": ("GS", 600, "normal"), "lead": ("GS", 400, "normal"),
+    "disp": ("BG", 400, "normal"), "trend": ("AS", 400, "normal"), "bold": ("GS", 600, "normal"), "lead": ("GS", 400, "normal"),
     "sans": ("GS", 400, "normal"), "sans-m": ("GS", 500, "normal"),
     "mono": ("GM", 400, "normal"), "mono-m": ("GM", 500, "normal"),
 }
@@ -37,6 +39,10 @@ def tt(k):
 def measure(s, font, size):
     f = tt(font); cmap = f.getBestCmap(); hm = f["hmtx"]; upm = f["head"].unitsPerEm
     return sum(hm[cmap.get(ord(c), cmap[32])][0] for c in s) * size / upm
+
+def fit(s, font, size, width):
+    while measure(s, font, size) > width and size > 8: size -= 1
+    return size
 
 def wrap(s, font, size, width):
     out, cur = [], ""
@@ -102,34 +108,19 @@ def hero(T, mode):
     s.text(852, 56, "DATA · BI · PRODUCT", "mono", 11, T["muted"], "end", ls=2)
     s.add(f'<path d="M48 74H852" stroke="{T["line"]}"/>')
     # name + statement
-    # name: letters rise in one by one through a mask, a period pops, then an accent sweep repeats
-    NAME, NS, NLS, NY = "Macht", 132, -6, 186
-    s.add(f'<clipPath id="nm"><rect x="0" y="80" width="560" height="{NY-80+30}"/></clipPath>')
-    s.add(f'<linearGradient id="sw" gradientUnits="userSpaceOnUse" x1="-260" y1="0" x2="-20" y2="0">'
-          f'<stop offset="0" stop-color="{T["accent"]}" stop-opacity="0"/><stop offset=".5" stop-color="{T["accent"]}" stop-opacity=".9"/>'
-          f'<stop offset="1" stop-color="{T["accent"]}" stop-opacity="0"/>'
-          f'<animateTransform attributeName="gradientTransform" type="translate" values="0 0;820 0;820 0" keyTimes="0;.3;1" dur="7s" begin="1.8s" repeatCount="indefinite"/></linearGradient>')
-    xs, x = [], 40
-    for ch in NAME:
-        xs.append(x); x += measure(ch, "disp", NS) + NLS
-    s.add('<g clip-path="url(#nm)">')
-    for i, (ch, lx) in enumerate(zip(NAME, xs)):
-        s.text(lx, NY, ch, "disp", NS, T["ink"], extra=f'class="lt" style="animation-delay:{.15 + i * .08:.2f}s"')
-    s.add("</g>")
-    for ch, lx in zip(NAME, xs):
-        s.text(lx, NY, ch, "disp", NS, "url(#sw)")
-    s.add(f'<circle class="dt" cx="{x + 14:.1f}" cy="{NY - 11}" r="11" fill="{T["accent"]}"/>')
-    s.text(48, 238, "turns operational data", "lead", 32, T["body"], ls=-.8, extra='class="fu" style="animation-delay:.7s"')
-    s.add('<g class="fu" style="animation-delay:.85s">')
+    # name: TREND-style slab with a hatched 3D extrusion (static)
+    NAME = "MACHT."
+    NS = fit(NAME, "trend", 112, 445); NY = 180; DEPTH = 9
+    s.add(f'<pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+          f'<rect width="4" height="4" fill="{T["card"]}"/><rect width="1.6" height="4" fill="{T["muted"]}"/></pattern>')
+    for d in range(DEPTH, 0, -1):
+        s.text(44 + d, NY + d, NAME, "trend", NS, "url(#hatch)")
+    s.text(44 + DEPTH, NY + DEPTH, NAME, "trend", NS, "none", extra=f'stroke="{T["muted"]}" stroke-width="1"')
+    s.text(44, NY, NAME, "trend", NS, T["ink"], extra=f'stroke="{T["card"]}" stroke-width="2.5" paint-order="stroke"')
+    s.text(48, 238, "turns operational data", "lead", 32, T["body"], ls=-.8)
     s.text(48, 278, "into ", "lead", 32, T["body"], ls=-.8)
-    s.text(48 + measure("into ", "lead", 32) - 4, 278, "trusted decisions.", "disp", 32, T["accent"], ls=-.8)
-    s.add("</g>")
-    s.text(48, 326, "Data Analyst & BI Developer", "sans-m", 15, T["ink"], extra='class="fu" style="animation-delay:1.05s"')
-    s.css += (".lt{opacity:0;transform:translateY(70px);animation:rise 1s cubic-bezier(.2,.9,.2,1) forwards}"
-              "@keyframes rise{to{opacity:1;transform:none}}"
-              f".dt{{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pop .5s .75s cubic-bezier(.3,1.6,.5,1) forwards,blink 2.4s 2s ease-in-out infinite}}"
-              "@keyframes pop{to{transform:scale(1)}}@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}"
-              ".fu{opacity:0;animation:fu .8s ease forwards}@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}")
+    s.text(48 + measure("into ", "lead", 32) - 4, 278, "trusted decisions.", "bold", 32, T["accent"], ls=-.8)
+    s.text(48, 326, "Data Analyst & BI Developer", "sans-m", 15, T["ink"])
     # cycling "now building"
     s.text(48, 352, "NOW BUILDING", "mono", 11, T["muted"], ls=1.5)
     names = ["Markvue — retail intelligence", "Score212 — live scores", "ReelNav — video controls"]
@@ -184,7 +175,7 @@ def hero(T, mode):
 def heading(T, num, title, caption):
     s = SVG(900, 84, f"{num} {title}", caption)
     s.text(0, 50, num, "mono-m", 12, T["accent"], ls=1.5)
-    s.text(40, 53, title, "disp", 30, T["ink"], ls=-1)
+    s.text(40, 53, title.upper(), "disp", 28, T["ink"])
     s.text(900, 50, caption.upper(), "mono", 11, T["muted"], "end", ls=1.5)
     s.add(f'<path d="M0 76H900" stroke="{T["line"]}"/>')
     return s
@@ -207,7 +198,7 @@ def feature(T, img, kicker, title, sub, desc, tg, label):
     s.add(f'<rect x="16.5" y="16.5" width="519" height="347" rx="8.5" fill="none" stroke="{T["line"]}"/>')
     x = 572
     s.text(x, 60, kicker, "mono-m", 11, T["accent"], ls=1.5)
-    s.text(x - 2, 114, title, "disp", 44, T["ink"], ls=-2)
+    s.text(x - 2, 114, title.upper(), "disp", fit(title.upper(), "disp", 42, 296), T["ink"])
     s.text(x, 144, sub, "lead", 17, T["muted"])
     y = 186
     for ln in wrap(desc, "sans", 14, 296):
@@ -225,8 +216,8 @@ def half(T, img, kicker, title, sub, desc, tg, label, anchor="top"):
     s.add(f'<rect x="16.5" y="16.5" width="413" height="258" rx="8.5" fill="none" stroke="{T["line"]}"/>')
     x = 32
     s.text(x, 314, kicker, "mono-m", 11, T["accent"], ls=1.5)
-    s.text(x - 1, 358, title, "disp", 32, T["ink"], ls=-1.2)
-    s.text(x + measure(title, "disp", 32) - 1.2 * len(title) + 12, 358, sub, "lead", 15, T["muted"])
+    ts = fit(title.upper(), "disp", 30, 382)
+    s.text(x - 1, 358, title.upper(), "disp", ts, T["ink"])
     y = 396
     for ln in wrap(desc, "sans", 14, 382)[:3]:
         s.text(x, y, ln, "sans", 14, T["body"]); y += 22
@@ -247,7 +238,7 @@ def ext(T, mark, title, sub, desc, stats, label):
     card_bg(s, T)
     mark(s, T, 32, 32)
     s.text(112, 60, "CHROME EXTENSION", "mono-m", 11, T["accent"], ls=1.5)
-    s.text(111, 92, title, "disp", 30, T["ink"], ls=-1)
+    s.text(111, 92, title.upper(), "disp", 28, T["ink"])
     s.text(32, 140, sub, "sans-m", 17, T["ink"], ls=-.3)
     y = 176
     for ln in wrap(desc, "sans", 14, 382)[:4]:
@@ -296,7 +287,7 @@ def toolkit(T):
         x = 32 + i * w
         if i: s.add(f'<path d="M{x-16:.1f} 32V218" stroke="{T["line"]}"/>')
         s.text(x, 52, f"{i+1:02d}", "mono-m", 11, T["accent"], ls=1.5)
-        s.text(x + 30, 53, h, "disp", 18, T["ink"], ls=-.4)
+        s.text(x + 30, 53, h.upper(), "disp", 17, T["ink"])
         for j, it in enumerate(items):
             s.text(x, 98 + j * 28, it, "sans", 15, T["body"])
     return s
@@ -305,8 +296,8 @@ def toolkit(T):
 def footer(T):
     s = SVG(900, 220, "Let's talk", "Reach Macht at mxcht.xyz or @itsMacht on X.")
     card_bg(s, T, 16)
-    s.text(44, 104, "Have messy data?", "disp", 48, T["ink"], ls=-2.2)
-    s.text(46, 150, "Let's make it trustworthy.", "disp", 28, T["accent"], ls=-1)
+    s.text(44, 104, "HAVE MESSY DATA?", "disp", 40, T["ink"])
+    s.text(46, 150, "Let's make it trustworthy.", "bold", 28, T["accent"], ls=-1)
     s.text(856, 84, "MXCHT.XYZ", "mono-m", 12, T["ink"], "end", ls=2)
     s.text(856, 110, "X / @ITSMACHT", "mono-m", 12, T["ink"], "end", ls=2)
     s.text(856, 136, "GITHUB / ITSMACHT", "mono-m", 12, T["ink"], "end", ls=2)
